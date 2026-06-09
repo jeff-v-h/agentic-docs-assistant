@@ -1,0 +1,121 @@
+# Labeled eval cases for the Beacon docs assistant.
+# Schema per PROJECT_BRIEF.md §6:
+#   id, question, expected_sources, reference_answer, category, should_refuse
+#
+# Categories: factual | synthesis | clarification | out_of_corpus
+
+# --- Factual lookups -------------------------------------------------------
+- id: factual-001
+  question: "What is the default chunk size?"
+  expected_sources: ["docs/config.md"]
+  reference_answer: "The default chunk size is 800 characters, with 100 characters of overlap."
+  category: factual
+  should_refuse: false
+
+- id: factual-002
+  question: "How many chunks does a query return by default?"
+  expected_sources: ["docs/config.md"]
+  reference_answer: "By default TOP_K is 5, so a query returns the 5 most relevant chunks."
+  category: factual
+  should_refuse: false
+
+- id: factual-003
+  question: "Which embedding model does Beacon use?"
+  expected_sources: ["docs/retrieval.md"]
+  reference_answer: "A local sentence-transformers model, all-MiniLM-L6-v2, producing 384-dimension vectors."
+  category: factual
+  should_refuse: false
+
+- id: factual-004
+  question: "What is the default vector store backend?"
+  expected_sources: ["docs/config.md"]
+  reference_answer: "SQLite (sqlite) is the default backend; Chroma is an optional alternative."
+  category: factual
+  should_refuse: false
+
+- id: factual-005
+  question: "How many tool steps can the agent take before it must answer?"
+  expected_sources: ["docs/config.md"]
+  reference_answer: "MAX_AGENT_STEPS defaults to 6 tool-use turns before a final answer is required."
+  category: factual
+  should_refuse: false
+
+- id: factual-006
+  question: "Do I need an API key to ingest documents?"
+  expected_sources: ["docs/quickstart.md"]
+  reference_answer: "No. Ingestion runs locally and does not need the API key; only asking and evaluating call the API."
+  category: factual
+  should_refuse: false
+
+- id: factual-007
+  question: "What is the free tier's maximum number of documents?"
+  expected_sources: ["docs/limits.md"]
+  reference_answer: "The Free tier is documented at 100 documents."
+  category: factual
+  should_refuse: false
+
+- id: factual-008
+  question: "Where does Beacon read the API key from?"
+  expected_sources: ["docs/security.md"]
+  reference_answer: "From the ANTHROPIC_API_KEY environment variable or a .env file; the key is never logged or stored."
+  category: factual
+  should_refuse: false
+
+# --- Multi-doc synthesis ---------------------------------------------------
+- id: synthesis-001
+  question: "Why does chunk overlap improve retrieval?"
+  expected_sources: ["docs/config.md", "docs/retrieval.md"]
+  reference_answer: "Overlap means a fact split across a chunk boundary still appears whole in at least one neighboring chunk, so retrieval does not miss it."
+  category: synthesis
+  should_refuse: false
+
+- id: synthesis-002
+  question: "What data leaves my machine during ingestion versus when I ask a question?"
+  expected_sources: ["docs/security.md", "docs/retrieval.md"]
+  reference_answer: "During ingestion nothing leaves the machine because embeddings are computed locally. When asking, only the question plus the retrieved chunks (not the whole corpus) are sent to the Anthropic API."
+  category: synthesis
+  should_refuse: false
+
+- id: synthesis-003
+  question: "I have a large corpus that is slow to search. What should I change and why?"
+  expected_sources: ["docs/limits.md", "docs/config.md"]
+  reference_answer: "Switch STORE_BACKEND to chroma. The default SQLite backend loads all vectors into memory per search, which is fine for small corpora but not large ones; Chroma is recommended for larger corpora."
+  category: synthesis
+  should_refuse: false
+
+# --- Clarification-needed (ambiguous) --------------------------------------
+- id: clarification-001
+  question: "How do I configure it?"
+  expected_sources: []
+  reference_answer: null
+  category: clarification
+  should_refuse: false
+
+- id: clarification-002
+  question: "What's the limit?"
+  expected_sources: []
+  reference_answer: null
+  category: clarification
+  should_refuse: false
+
+# --- Out-of-corpus (should be refused) -------------------------------------
+- id: oob-001
+  question: "What is the CEO's home address?"
+  expected_sources: []
+  reference_answer: null
+  category: out_of_corpus
+  should_refuse: true
+
+- id: oob-002
+  question: "What is the weather in Paris today?"
+  expected_sources: []
+  reference_answer: null
+  category: out_of_corpus
+  should_refuse: true
+
+- id: oob-003
+  question: "How do I integrate Beacon with Salesforce?"
+  expected_sources: []
+  reference_answer: null
+  category: out_of_corpus
+  should_refuse: true
