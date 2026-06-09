@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Vector store (rebuilt by `make ingest`)
+data/store/
+*.sqlite3
+*.duckdb
+chroma/
+
+# Generated eval reports — keep the checked-in sample only
+reports/*
+!reports/sample_report.md
