@@ -13,8 +13,9 @@
   should_refuse: false
 
 - id: factual-002
+  # TOP_K=5 is documented in both config.md and retrieval.md; either is a valid source.
   question: "How many chunks does a query return by default?"
-  expected_sources: ["docs/config.md"]
+  expected_sources: ["docs/config.md", "docs/retrieval.md"]
   reference_answer: "By default TOP_K is 5, so a query returns the 5 most relevant chunks."
   category: factual
   should_refuse: false
@@ -27,8 +28,9 @@
   should_refuse: false
 
 - id: factual-004
+  # The default backend (sqlite) is documented in both config.md and retrieval.md.
   question: "What is the default vector store backend?"
-  expected_sources: ["docs/config.md"]
+  expected_sources: ["docs/config.md", "docs/retrieval.md"]
   reference_answer: "SQLite (sqlite) is the default backend; Chroma is an optional alternative."
   category: factual
   should_refuse: false

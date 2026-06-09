@@ -21,6 +21,11 @@ def test_retrieval_recall():
 def test_is_abstention():
     assert scorers.is_abstention("I don't know based on the available documentation.")
     assert scorers.is_abstention("That is not covered by the docs.")
+    # Out-of-scope phrasing without a literal "I don't know" must still count.
+    assert scorers.is_abstention(
+        "I don't have access to real-time weather; this is outside the documentation corpus."
+    )
+    assert scorers.is_abstention("The docs make no mention of Salesforce.")
     assert not scorers.is_abstention("The default chunk size is 800 characters.")
 
 

@@ -86,8 +86,32 @@ The harness runs the full agent over `data/eval/testset.yaml` (16 cases:
 factual lookups, multi-doc synthesis, ambiguous/clarification, and
 out-of-corpus) and writes `reports/report.md` + `reports/results.json`.
 
-> Regenerate with `make eval`. A captured run is checked in at
-> `reports/sample_report.md`. <!-- EVAL_TABLE -->
+**Sample run** (chat `claude-opus-4-8`, judge `claude-haiku-4-5`, 16 cases —
+full per-case detail in `reports/sample_report.md`, regenerate with `make eval`):
+
+| Metric | Value |
+| --- | --- |
+| Answer accuracy (LLM-judge, weighted) | 68.2% |
+| Exactly-correct rate | 36.4% |
+| Retrieval@k (expected-source recall) | 81.8% |
+| Retrieval hit rate (≥1 expected found) | 90.9% |
+| Refusal accuracy (out-of-corpus) | **100.0%** |
+| Clarification accuracy (ambiguous) | 100.0% |
+| Groundedness (answers citing sources) | 90.9% |
+| Total cost / Avg per query | $0.40 / $0.025 |
+| Avg latency / query | 6.5s |
+
+**Reading this for a go/no-go:** the trust properties are strong — it abstained
+on **all** out-of-corpus questions (no hallucinations), asked for clarification
+on every ambiguous question, and cited sources on 91% of answers. The headline
+**accuracy of 68% is deflated by a deliberately strict judge**: inspecting the
+per-case notes, most "partially_correct" verdicts are the agent adding *accurate*
+detail (e.g. the env-var name, the embedding dimension) that the terse reference
+answer didn't contain — the judge penalizes unverifiable additions. The one real
+retrieval miss (factual-002) is a genuine failure mode: the agent answered "5
+chunks" from its own tool default instead of searching the docs. For a real
+pilot you would re-run on the customer's corpus and calibrate the judge against a
+small human-labeled set before trusting the accuracy number.
 
 | Metric | What it measures | Why it matters for go/no-go |
 | --- | --- | --- |

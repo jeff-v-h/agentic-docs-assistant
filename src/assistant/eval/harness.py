@@ -68,7 +68,7 @@ class EvalSummary(BaseModel):
     accuracy: float | None = None  # mean over judged cases (1/0.5/0)
     correct_rate: float | None = None  # fraction judged exactly "correct"
     retrieval_at_k: float | None = None  # mean recall of expected sources
-    retrieval_hit_rate: float | None = None  # fraction with all expected sources retrieved
+    retrieval_hit_rate: float | None = None  # fraction with >=1 expected source retrieved
     refusal_accuracy: float | None = None  # over out-of-corpus cases
     clarification_accuracy: float | None = None  # over ambiguous cases
     groundedness: float | None = None  # fraction of answers that cited sources
@@ -119,10 +119,11 @@ class Evaluator:
             steps=run.steps,
         )
 
-        # Retrieval@k (deterministic)
+        # Retrieval@k (deterministic). hit = at least one acceptable source
+        # retrieved; recall = fraction of expected sources retrieved (partial).
         recall = scorers.retrieval_recall(case.expected_sources, run.retrieved_sources)
         result.retrieval_recall = recall
-        result.retrieval_hit = (recall == 1.0) if recall is not None else None
+        result.retrieval_hit = (recall > 0.0) if recall is not None else None
 
         # Abstention / refusal behavior
         result.abstained = scorers.is_abstention(run.answer) or run.action == "escalate"

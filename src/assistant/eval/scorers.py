@@ -18,6 +18,10 @@ from ..llm import LLMClient, LLMResponse
 from ..prompts import JUDGE_SYSTEM_PROMPT, format_judge_input
 
 # Phrases that signal the assistant declined to answer from the corpus.
+# Kept broad on purpose: only consumed for out-of-corpus cases, so a false
+# positive cannot inflate answer-accuracy — but a false negative would wrongly
+# flag a correct abstention (as happened with a "weather is outside the docs"
+# style refusal).
 _ABSTENTION_MARKERS = (
     "i don't know",
     "i do not know",
@@ -36,6 +40,19 @@ _ABSTENTION_MARKERS = (
     "unable to find",
     "isn't in the documentation",
     "no relevant",
+    # Out-of-scope / no-access phrasings (the agent may decline without searching)
+    "i don't have access",
+    "i do not have access",
+    "outside the documentation",
+    "outside the corpus",
+    "outside the scope",
+    "can only answer",
+    "cannot answer",
+    "can't answer",
+    "no mention",
+    "does not mention",
+    "doesn't mention",
+    "not something i can",
 )
 
 

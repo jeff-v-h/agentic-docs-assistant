@@ -17,7 +17,7 @@ def _summary_rows(s: EvalSummary) -> list[tuple[str, str]]:
         ("Answer accuracy (LLM-judge, weighted)", _pct(s.accuracy)),
         ("Exactly-correct rate", _pct(s.correct_rate)),
         ("Retrieval@k (expected-source recall)", _pct(s.retrieval_at_k)),
-        ("Retrieval hit rate (all expected found)", _pct(s.retrieval_hit_rate)),
+        ("Retrieval hit rate (>=1 expected found)", _pct(s.retrieval_hit_rate)),
         ("Refusal accuracy (out-of-corpus)", _pct(s.refusal_accuracy)),
         ("Clarification accuracy (ambiguous)", _pct(s.clarification_accuracy)),
         ("Groundedness (answers citing sources)", _pct(s.groundedness)),
