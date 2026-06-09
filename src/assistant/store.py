@@ -108,9 +108,7 @@ class SqliteStore:
         q = _normalize(np.asarray(query_embedding, dtype=np.float32).reshape(1, -1))[0]
         scores = matrix @ q  # cosine similarity (both sides normalized)
         order = np.argsort(-scores)[:k]
-        return [
-            SearchResult(chunk=chunks[i], score=float(scores[i])) for i in order
-        ]
+        return [SearchResult(chunk=chunks[i], score=float(scores[i])) for i in order]
 
     def count(self) -> int:
         return int(self._conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])

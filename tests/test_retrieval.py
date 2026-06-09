@@ -20,9 +20,7 @@ class FakeEmbedder:
         self.table = table
 
     def embed(self, texts: list[str]) -> np.ndarray:
-        return np.array(
-            [self.table.get(t, [0.01, 0.01, 0.01]) for t in texts], dtype=np.float32
-        )
+        return np.array([self.table.get(t, [0.01, 0.01, 0.01]) for t in texts], dtype=np.float32)
 
 
 def _store(tmp_path):
@@ -32,9 +30,7 @@ def _store(tmp_path):
         Chunk(id="docs/security.md::0", source="docs/security.md", index=0, text="api key safety"),
         Chunk(id="docs/limits.md::0", source="docs/limits.md", index=0, text="rate limits"),
     ]
-    embeddings = np.array(
-        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32
-    )
+    embeddings = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32)
     store.add(chunks, embeddings)
     return store
 
