@@ -189,6 +189,40 @@ make lint                    # ruff check
 make format                  # ruff format
 ```
 
+### Using your own corpus
+
+The shipped corpus is a small synthetic product-docs set ("Beacon") so the
+project is self-contained and the eval works out of the box. Ingestion is
+source-agnostic — to point it at your own docs:
+
+```bash
+# 1. Put your own .md / .txt files in data/corpus/ (subfolders are fine —
+#    a file's path becomes its citation, e.g. reference/cli.md).
+#    Example: vendor a real project's markdown docs.
+git clone --depth 1 https://github.com/astral-sh/uv /tmp/uv-src
+rm -rf data/corpus/docs            # drop the bundled Beacon corpus (optional)
+cp -R /tmp/uv-src/docs/. data/corpus/
+
+# 2. Rebuild the index (local — no API key)
+make ingest
+
+# 3. Ask away. Include an out-of-corpus question to watch it abstain.
+make ask Q="How do I pin a Python version with uv?"
+make ask Q="What is the capital of France?"      # should refuse
+```
+
+Notes:
+- Keep the corpus to text (`.md` / `.txt`); strip non-text assets (images,
+  CSS, JS) — only `.md`/`.txt` are ingested, but they add clutter.
+- The SQLite backend loads all vectors into memory per query — comfortable up
+  to a few thousand chunks. For larger corpora set `STORE_BACKEND=chroma`.
+- **`make eval` is corpus-specific.** `data/eval/testset.yaml` cites the
+  Beacon docs by path; swapping the corpus means rewriting the testset
+  (question, `expected_sources` as paths under `data/corpus/`,
+  `reference_answer`, `category`, `should_refuse`) before eval is meaningful.
+  For a quick manual smoke test, just `make ingest` + `make ask` — no testset
+  needed.
+
 **Project layout**
 
 ```
